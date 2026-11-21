@@ -122,22 +122,22 @@
     /* Header & Navigation */
     header {
       position: relative;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-direction: column;
       text-align: center;
+      padding: 120px 20px 70px;
       background: url("background.jpg") no-repeat center top;
       background-size: cover;
-      background-attachment: fixed;
     }
 
     header::before {
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(180deg, rgba(44,64,74,0.68) 0%, rgba(196,211,230,0.18) 55%, rgba(0,191,209,0.22) 100%);
+      background: rgba(7, 24, 33, 0.72);
       pointer-events: none;
     }
 
@@ -150,16 +150,38 @@
     header h1 {
       font-size: 3.5em;
       margin: 0;
-      color: var(--accent);
+      color: #fff;
       animation: fadeInDown 2s;
       z-index: 1;
     }
 
     header p {
       font-size: 1.3em;
-      color: var(--accent2);
+      max-width: 700px;
+      line-height: 1.5;
+      color: #fff;
       animation: fadeInUp 2s;
       z-index: 1;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      z-index: 1;
+    }
+
+    .hero-actions .btn {
+      width: auto;
+    }
+
+    .hero-actions .btn-secondary {
+      background: transparent;
+      border: 2px solid #fff;
+      color: #fff;
+      box-shadow: none;
     }
 
     nav {
@@ -243,8 +265,9 @@
       display: none;
       background: none;
       border: none;
-      color: var(--text);
-      font-size: 1.5em;
+      color: #fff;
+      font-size: 1em;
+      font-weight: bold;
       cursor: pointer;
       padding: 8px 12px;
       z-index: 1001;
@@ -268,9 +291,6 @@
       margin: 0 0 20px 0;
       border-bottom: 2px solid var(--accent);
       display: block;
-      position: sticky;
-      top: calc(var(--nav-height) + 12px);
-      z-index: 900;
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -452,6 +472,12 @@
       cursor: zoom-in;
       transition: transform 0.3s ease;
       height: auto;
+    }
+
+    .gallery picture img {
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
     }
 
     .gallery img:hover,
@@ -919,6 +945,10 @@
       color: var(--text);
     }
 
+    body.light-mode .menu-toggle {
+      color: var(--text);
+    }
+
     body.light-mode section h2 {
       background: rgba(255, 255, 255, 0.95);
     }
@@ -1069,15 +1099,13 @@
       }
 
       nav {
-        flex-direction: column;
         gap: 10px;
       }
 
       .nav-brand {
-        width: 100%;
+        width: auto;
         text-align: left;
-        margin-right: 0;
-        margin-bottom: 10px;
+        margin-right: auto;
       }
 
       .nav-links {
@@ -1085,11 +1113,13 @@
         justify-content: center;
         max-height: 0;
         overflow: hidden;
+        visibility: hidden;
         transition: max-height 0.3s ease;
       }
 
       .nav-links.active {
-        max-height: 400px;
+        max-height: 500px;
+        visibility: visible;
       }
 
       header h1 {
@@ -1243,18 +1273,16 @@
 
   <nav role="navigation" aria-label="Main Navigation">
     <div class="nav-brand">Davince Visuals</div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-      <i class="fas fa-bars"></i>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+      Menu
     </button>
     <div class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#store">Store</a>
       <a href="#gallery">Portfolio</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
       <a href="#booking">Book Now</a>
       <a href="#contact">Contact</a>
-      <a href="#" onclick="showComingSoonModal(event)">Login</a>
-      <a href="#" onclick="showComingSoonModal(event)">Sign Up</a>
+      <a href="#store">Store</a>
       <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light/dark mode">Light Mode</button>
     </div>
   </nav>
@@ -1262,11 +1290,68 @@
   <header role="banner">
     <img src="davince-logo.png" alt="Davince Visuals Logo" class="logo">
     <h1>Davince Visuals</h1>
-    <p>Photography • Digital Art • Film • IT Solutions</p>
-    <a href="#booking" class="btn" style="width:auto; margin-top:20px;">Book a Session</a>
+    <p>Photography and cinematic storytelling for the moments and ideas that matter. Based in Uganda.</p>
+    <div class="hero-actions">
+      <a href="#gallery" class="btn">View Portfolio</a>
+      <a href="#booking" class="btn btn-secondary">Book a Session</a>
+    </div>
   </header>
 
   <main id="main-content">
+    <section id="gallery">
+      <h2>Our Portfolio</h2>
+      <p>Explore a selection of our photography and film work.</p>
+      <div class="gallery" role="region" aria-label="Portfolio Gallery">
+        <picture>
+          <img src="portfolio1.jpg" alt="Professional photography portfolio - Action shot 1" loading="lazy">
+        </picture>
+        <picture>
+          <img src="portfolio2.jpg" alt="Professional photography portfolio - Action shot 2" loading="lazy">
+        </picture>
+        <picture>
+          <img src="portfolio3.jpg" alt="Professional photography portfolio - Action shot 3" loading="lazy">
+        </picture>
+        <picture>
+          <img src="portfolio4.jpg" alt="Professional photography portfolio - Action shot 4" loading="lazy">
+        </picture>
+        <picture>
+          <img src="portfolio5.jpg" alt="Professional photography portfolio - Action shot 5" loading="lazy">
+        </picture>
+
+        <div class="video-container">
+          <button class="video-trigger" id="videoTrigger" data-video-src="https://www.youtube.com/embed/nXhlK43KvS0?si=h9IKDD7CdLsbpXAy&amp;autoplay=1" aria-label="Play featured video">▶</button>
+          <iframe
+            src="https://www.youtube.com/embed/nXhlK43KvS0?si=h9IKDD7CdLsbpXAy&amp;"
+            title="Davince Visuals - Featured video content"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="modal-overlay" id="comingSoonModal" role="dialog" aria-labelledby="comingSoonTitle" aria-hidden="true">
+        <div class="modal-content">
+          <h3 id="comingSoonTitle">Coming Soon</h3>
+          <p>User authentication features are being prepared. We'll notify you when they're ready.</p>
+          <button class="modal-close-btn" onclick="closeComingSoonModal()">Got it</button>
+        </div>
+      </div>
+
+      <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true" aria-label="Image lightbox viewer">
+        <button class="close-btn" id="lightboxClose" aria-label="Close lightbox">×</button>
+        <button class="nav-btn prev" id="lightboxPrev" aria-label="Previous item">‹</button>
+        <button class="nav-btn next" id="lightboxNext" aria-label="Next item">›</button>
+        <img src="" alt="" id="lightboxImage">
+        <div class="video-wrapper" id="lightboxVideoWrapper">
+          <iframe id="lightboxVideo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="caption" id="lightboxCaption"></div>
+      </div>
+    </section>
+
     <section id="about">
       <h2>About</h2>
       <p>Davince Visuals is a creative powerhouse specializing in high-end photography, digital art, and cinematic storytelling. Beyond the lens, we bridge the gap between art and technology by providing expert IT solutions alongside our creative services. Based in Uganda, we serve clients locally and internationally with premium creative and technical expertise.</p>
@@ -1382,59 +1467,6 @@
           <p>"The software previews made it easy to choose the right package. Support was quick and the final result felt premium."</p>
           <div class="testimonial-author">— Sarah L., Brand Manager</div>
         </div>
-      </div>
-    </section>
-
-    <section id="gallery">
-      <h2>Portfolio</h2>
-      <div class="gallery" role="region" aria-label="Portfolio Gallery">
-        <picture>
-          <img src="portfolio1.jpg" alt="Professional photography portfolio - Action shot 1" loading="lazy">
-        </picture>
-        <picture>
-          <img src="portfolio2.jpg" alt="Professional photography portfolio - Action shot 2" loading="lazy">
-        </picture>
-        <picture>
-          <img src="portfolio3.jpg" alt="Professional photography portfolio - Action shot 3" loading="lazy">
-        </picture>
-        <picture>
-          <img src="portfolio4.jpg" alt="Professional photography portfolio - Action shot 4" loading="lazy">
-        </picture>
-        <picture>
-          <img src="portfolio5.jpg" alt="Professional photography portfolio - Action shot 5" loading="lazy">
-        </picture>
-
-        <div class="video-container">
-          <button class="video-trigger" id="videoTrigger" data-video-src="https://www.youtube.com/embed/nXhlK43KvS0?si=h9IKDD7CdLsbpXAy&amp;autoplay=1" aria-label="Play featured video">▶</button>
-          <iframe
-            src="https://www.youtube.com/embed/nXhlK43KvS0?si=h9IKDD7CdLsbpXAy&amp;"
-            title="Davince Visuals - Featured video content"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            loading="lazy">
-          </iframe>
-        </div>
-      </div>
-
-      <div class="modal-overlay" id="comingSoonModal" role="dialog" aria-labelledby="comingSoonTitle" aria-hidden="true">
-        <div class="modal-content">
-          <h3 id="comingSoonTitle">Coming Soon</h3>
-          <p>User authentication features are being prepared. We'll notify you when they're ready.</p>
-          <button class="modal-close-btn" onclick="closeComingSoonModal()">Got it</button>
-        </div>
-      </div>
-
-      <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true" aria-label="Image lightbox viewer">
-        <button class="close-btn" id="lightboxClose" aria-label="Close lightbox">×</button>
-        <button class="nav-btn prev" id="lightboxPrev" aria-label="Previous item">‹</button>
-        <button class="nav-btn next" id="lightboxNext" aria-label="Next item">›</button>
-        <img src="" alt="" id="lightboxImage">
-        <div class="video-wrapper" id="lightboxVideoWrapper">
-          <iframe id="lightboxVideo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="caption" id="lightboxCaption"></div>
       </div>
     </section>
 
@@ -1577,6 +1609,10 @@
 
   <footer role="contentinfo">
     <p>&copy; 2026 Davince Visuals. All rights reserved. <br> Powered by Art & Technology.</p>
+    <p>
+      <a href="#" onclick="showComingSoonModal(event)" style="color: var(--accent2);">Login</a> |
+      <a href="#" onclick="showComingSoonModal(event)" style="color: var(--accent2);">Sign Up</a>
+    </p>
     <p style="font-size: 0.9em; color: var(--accent2); margin-top: 15px;">
       <a href="#" style="color: var(--accent2); text-decoration: none;">Privacy Policy</a> |
       <a href="#" style="color: var(--accent2); text-decoration: none;">Terms of Service</a>
