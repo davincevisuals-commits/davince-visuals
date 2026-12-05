@@ -2,40 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10100f">
   <meta name="author" content="Davince Visuals">
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Professional photography, cinematic film production, and digital art services in Uganda
-    . Expert IT solutions and creative software tools. Davince Visuals delivers premium creative services.">
+  <meta name="description" content="Professional photography, cinematic film production, digital art, and IT solutions in Uganda. Davince Visuals delivers premium creative services.">
   <meta name="keywords" content="Digital Artist Uganda, Professional Photography, Film Production, IT Solutions, Creative Services, Cinematic Storytelling">
 
-  <!-- Open Graph Tags -->
-  <meta property="og:title" content="Davince Visuals | Professional Photography, Film Production & Digital Art">
-  <meta property="og:description" content="Premium creative services: Photography, Film Production, Digital Art, and IT Solutions in Uganda">
-  <meta property="og:type" content="business.business">
-  <meta property="og:url" content="https://davincevisuals.com">
-  <meta property="og:image" content="davince-logo.png">
+  <link rel="canonical" href="https://davincevisuals.com/">
+  <link rel="preload" href="davince-logo.png" as="image" type="image/png">
+  <link rel="preload" href="background.jpg" as="image" type="image/jpeg">
 
-  <title>Davince Visuals | Professional Photography, Film Production & Digital Art in Uganda</title>
+  <meta property="og:title" content="Davince Visuals | Photography, Film Production & Digital Art">
+  <meta property="og:description" content="Premium photography, film production, digital art, and IT services in Uganda.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://davincevisuals.com/">
+  <meta property="og:image" content="https://davincevisuals.com/davince-logo.png">
+  <meta property="og:locale" content="en_UG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Davince Visuals | Creative Services in Uganda">
+  <meta name="twitter:description" content="Photography, cinematic film production, digital art, and IT solutions.">
+  <meta name="twitter:image" content="https://davincevisuals.com/davince-logo.png">
 
-  <!-- JSON-LD Schema -->
+  <title>Davince Visuals | Photography, Film Production & Digital Art in Uganda</title>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "name": "Davince visuals ",
-    "image": "davince-logo.png",
-    "description": "Professional photography, film production, digital art, and IT solutions",
+    "name": "Davince Visuals",
+    "url": "https://davincevisuals.com/",
+    "image": "https://davincevisuals.com/davince-logo.png",
+    "description": "Professional photography, film production, digital art, and IT solutions.",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Kampala",
-      "addressCountry": "Uganda"
+      "addressLocality": "Kampala",
+      "addressCountry": "UG"
     },
     "telephone": "+256774231123",
     "email": "info@davincevisuals.com",
     "sameAs": [
-      "https://tiktok.com/@davincevisuals",
-      "https://youtube.com/@davincevisuals8191"
+      "https://www.facebook.com/davincevisuals",
+      "https://www.tiktok.com/@davincevisuals",
+      "https://www.youtube.com/@davincevisuals8191",
+      "https://www.linkedin.com/company/davince-visuals"
     ]
   }
   </script>
@@ -59,26 +69,18 @@
       --footer-bg: #0b0b0a;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       margin: 0;
       padding: 0;
       color: var(--text);
-      background-color: var(--bg);
       background: var(--gradient-primary);
       background-attachment: fixed;
       min-height: 100vh;
       line-height: 1.65;
     }
-
     body.light-mode {
       --bg: #f2ede4;
       --surface: #fffaf1;
@@ -94,24 +96,22 @@
       --footer-bg: #e9e1d4;
     }
 
-    /* Skip to Content Link */
     .skip-to-content {
-      position: absolute;
-      top: -40px;
-      left: 0;
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      transform: translateY(-200%);
       background: var(--gradient-accent);
       color: var(--button-text);
-      padding: 8px 16px;
+      padding: 10px 16px;
       text-decoration: none;
-      z-index: 100;
-      border-radius: 0 0 6px 0;
+      z-index: 5000;
+      border-radius: 6px;
     }
+    .skip-to-content:focus { transform: translateY(0); }
 
-    .skip-to-content:focus {
-      top: 0;
-    }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-    /* Header & Navigation */
     header {
       position: relative;
       min-height: 100vh;
@@ -123,74 +123,45 @@
       padding: 120px 20px 70px;
       background: #10100f;
     }
-
     header::before {
       content: "";
       position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
+      inset: 0;
       background:
         linear-gradient(180deg, rgba(10, 9, 8, 0.56), rgba(10, 9, 8, 0.54) 45%, #10100f),
         url("background.jpg") center top / cover no-repeat;
       filter: saturate(0.35);
       pointer-events: none;
     }
-
-    header img.logo {
-      width: 180px;
-      margin-bottom: 20px;
-      z-index: 1;
-    }
-
+    header img.logo { width: 180px; margin-bottom: 20px; z-index: 1; }
     header h1 {
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(3rem, 7vw, 6rem);
       font-weight: normal;
       letter-spacing: 0.03em;
       line-height: 1.05;
       margin: 0;
       color: #f3eee5;
-      animation: fadeInDown 2s;
+      animation: fadeInDown 1.2s ease-out;
       z-index: 1;
     }
-
     header p {
       font-size: 1.3em;
       max-width: 700px;
       line-height: 1.5;
       color: #fff;
-      animation: fadeInUp 2s;
+      animation: fadeInUp 1.2s ease-out;
       z-index: 1;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-      z-index: 1;
-    }
-
-    .hero-actions .btn {
-      width: auto;
-    }
-
-    .hero-actions .btn-secondary {
-      background: transparent;
-      border: 1px solid #e8dfd1;
-      color: #fff;
-      box-shadow: none;
     }
 
     nav {
       position: fixed;
       top: 0;
       width: 100%;
+      min-height: var(--nav-height);
       background: var(--nav-bg);
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 15px 20px;
-      text-align: center;
+      padding: 12px 20px;
       z-index: 1000;
       display: flex;
       justify-content: space-between;
@@ -199,676 +170,101 @@
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
       border-bottom: 1px solid var(--border);
     }
-
     .nav-brand {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-weight: normal;
+      font-family: Georgia, "Times New Roman", serif;
       letter-spacing: 0.06em;
       color: var(--accent);
       font-size: 1.1em;
       margin-right: auto;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
     nav a, nav button.theme-toggle {
-      margin: 0 8px;
+      margin: 0 4px;
       color: var(--text);
       text-decoration: none;
       font-weight: bold;
-      transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+      transition: color 0.2s ease, background 0.2s ease;
       font-size: 0.9em;
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 4px;
     }
-
-    nav a:focus, nav button.theme-toggle:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    nav a:hover, nav button.theme-toggle:hover {
-      color: var(--accent);
-      transform: translateY(-1px);
-      background: rgba(194, 157, 97, 0.12);
-    }
-
+    nav a:hover, nav button.theme-toggle:hover { color: var(--accent); background: rgba(194, 157, 97, 0.12); }
     nav button.theme-toggle {
       border: 1px solid rgba(255,255,255,0.18);
       background: rgba(255,255,255,0.08);
       border-radius: 999px;
-      padding: 8px 16px;
       cursor: pointer;
       min-width: 110px;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
-      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    nav button.theme-toggle:hover {
-      transform: translateY(-1px) scale(1.02);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-    }
-
-    body.light-mode nav button.theme-toggle {
-      border-color: rgba(0,0,0,0.15);
-      background: rgba(0,0,0,0.06);
-      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
-    }
-
-    /* Mobile Menu Toggle */
     .menu-toggle {
       display: none;
       background: none;
-      border: none;
+      border: 1px solid var(--border);
       color: var(--text);
-      font-size: 1em;
-      font-weight: bold;
+      border-radius: 6px;
       cursor: pointer;
       padding: 8px 12px;
-      z-index: 1001;
     }
 
-    .menu-toggle:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* Layout Sections */
-    section {
-      padding: 90px 24px;
-      max-width: 1200px;
-      margin: auto;
-      scroll-margin-top: calc(var(--nav-height) + 16px);
-    }
-
+    main, section { max-width: 1200px; margin: auto; }
+    section { padding: 90px 24px; scroll-margin-top: calc(var(--nav-height) + 16px); }
     section h2 {
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(2rem, 4vw, 3rem);
       font-weight: normal;
       line-height: 1.2;
-      letter-spacing: 0.02em;
       margin: 0 0 24px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
-    /* Grid Systems */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-    }
-
-    .card {
-      background: var(--surface);
-      padding: 32px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      text-align: center;
-      transition: 0.3s ease;
-    }
-
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-5px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
-    }
-
-    .card:focus-within {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-    }
-
-    .card h3 {
-      color: var(--accent);
-      margin-top: 0;
-    }
-
-    .price {
-      font-size: 1.5em;
-      color: var(--accent);
-      font-weight: bold;
-      margin: 15px 0;
-    }
-
-    .feature-list {
-      list-style: none;
-      padding: 0;
-      margin: 15px 0 0;
-      color: var(--muted);
-      font-size: 0.95em;
-    }
-
-    .feature-list li {
-      margin-bottom: 10px;
-      padding-left: 22px;
-      position: relative;
-    }
-
-    .feature-list li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-    }
-
-    .store-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .store-actions .btn,
-    .store-actions button {
-      flex: 1 1 160px;
-      width: auto;
-    }
-
-    .store-actions form {
-      margin: 0;
-      flex: 1 1 160px;
-    }
-
-    .store-card img {
-      border-radius: 10px;
-      margin-bottom: 18px;
-      width: 100%;
-      max-height: 200px;
-      object-fit: cover;
-    }
-
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-      margin-top: 30px;
-    }
-
-    .preview-card,
-    .testimonial-card {
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+    .card, .preview-card, .testimonial-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 6px;
       padding: 28px;
+      text-align: center;
     }
+    .card h3, .preview-card h3, .testimonial-card h3 { color: var(--accent); margin-top: 0; }
+    .price { font-size: 1.5em; color: var(--accent); font-weight: bold; margin: 15px 0; }
 
-    .preview-card h3,
-    .testimonial-card h3 {
-      margin-top: 0;
-      color: var(--accent);
-    }
-
-    .video-box {
-      border-radius: 12px;
-      overflow: hidden;
-      margin: 18px 0;
-      background: #000;
-    }
-
-    .video-box iframe {
-      width: 100%;
-      height: 200px;
-      border: 0;
-    }
-
-    .testimonial-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-      margin-top: 24px;
-    }
-
-    .testimonial-card p {
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    .testimonial-stars {
-      color: var(--accent);
-      margin-bottom: 12px;
-      font-size: 1.2em;
-    }
-
-    .testimonial-author {
-      margin-top: 16px;
-      color: var(--accent2);
-      font-size: 0.95em;
-    }
-
-    /* Gallery */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .gallery picture {
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .gallery picture { display: block; overflow: hidden; border-radius: 4px; }
+    .gallery img {
       display: block;
-      overflow: hidden;
-      border-radius: 3px;
-    }
-
-    .gallery img,
-    .gallery video {
       width: 100%;
-      border-radius: 3px;
-      cursor: zoom-in;
-      transition: transform 0.3s ease;
-      height: auto;
-    }
-
-    .gallery picture img {
-      display: block;
       aspect-ratio: 4 / 3;
       object-fit: cover;
-    }
-
-    .gallery img:hover,
-    .gallery video:hover {
-      transform: scale(1.03);
-    }
-
-    .gallery img:focus,
-    .gallery video:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .video-container {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-    }
-
-    .video-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 8px;
-      pointer-events: none;
-    }
-
-    .video-trigger {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 8px;
-      transition: background 0.2s ease;
-      z-index: 2;
-      border: none;
-      font-size: 3rem;
-      color: #fff;
-      text-shadow: 0 0 18px rgba(0,0,0,0.7);
-    }
-
-    .video-trigger:hover {
-      background: rgba(0, 0, 0, 0.35);
-    }
-
-    .video-trigger:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .before-after-wrap {
-      max-width: 1000px;
-      margin: 40px auto 0;
-    }
-
-    .compare-block {
-      margin-bottom: 32px;
-    }
-
-    .compare-labels {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      margin-bottom: 14px;
-      font-size: 0.95rem;
-    }
-
-    .compare-slider {
-      position: relative;
-      overflow: hidden;
-      border-radius: 14px;
-    }
-
-    .compare-slider img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .fade-in-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.9s ease, transform 0.9s ease;
-    }
-
-    .fade-in-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .after-image {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 50%;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    .after-image img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .slider-handle {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 4px;
-      height: 100%;
-      background: rgba(255,255,255,0.9);
-      cursor: ew-resize;
-      z-index: 2;
-      box-shadow: 0 0 10px rgba(255,255,255,0.3);
-      transition: box-shadow 0.2s ease;
-    }
-
-    .slider-handle:hover {
-      background: rgba(255,255,255,1);
-      box-shadow: 0 0 18px rgba(255,255,255,0.6);
-    }
-
-    .slider-handle::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 32px;
-      height: 32px;
-      background: rgba(255,255,255,0.9);
-      border: 1px solid rgba(255,255,255,0.6);
-      border-radius: 50%;
-      transition: box-shadow 0.25s ease;
-    }
-
-    .slider-handle:hover::before {
-      box-shadow: 0 0 18px rgba(255,255,255,0.5);
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.95);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 2000;
-      overflow: hidden;
-    }
-
-    .lightbox.active {
-      display: flex;
-    }
-
-    .lightbox img,
-    .lightbox .video-wrapper {
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 12px;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
-    }
-
-    .lightbox .video-wrapper {
-      display: none;
-      width: 100%;
-      height: 100%;
-    }
-
-    .lightbox .video-wrapper.active {
-      display: block;
-    }
-
-    .lightbox .video-wrapper iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      border-radius: 12px;
-    }
-
-    .lightbox .nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 1.6rem;
-      transition: background 0.2s ease, transform 0.2s ease;
-      z-index: 2100;
-    }
-
-    .lightbox .nav-btn:hover {
-      background: rgba(255,255,255,0.16);
-      transform: translateY(-50%) scale(1.05);
-    }
-
-    .lightbox .nav-btn:focus {
-      outline: 2px solid #fff;
-      outline-offset: 2px;
-    }
-
-    .lightbox .nav-btn.prev {
-      left: 20px;
-    }
-
-    .lightbox .nav-btn.next {
-      right: 20px;
-    }
-
-    .lightbox .caption {
-      position: absolute;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: #fff;
-      text-align: center;
-      max-width: 90%;
-      font-size: 1rem;
-      letter-spacing: 0.03em;
-      opacity: 0.95;
-    }
-
-    .lightbox .close-btn {
-      position: absolute;
-      top: 24px;
-      right: 24px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.22);
-      display: grid;
-      place-items: center;
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .lightbox .close-btn:hover {
-      background: rgba(255,255,255,0.2);
-      transform: scale(1.05);
-    }
-
-    .lightbox .close-btn:focus {
-      outline: 2px solid #fff;
-      outline-offset: 2px;
-    }
-
-    /* Coming Soon Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 3000;
-    }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    .modal-content {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 40px;
-      border-radius: 12px;
-      text-align: center;
-      max-width: 500px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
-      border: 1px solid var(--border);
-    }
-
-    .modal-content h3 {
-      color: var(--accent);
-      margin-top: 0;
-      font-size: 1.8em;
-    }
-
-    .modal-content p {
-      color: var(--text);
-      line-height: 1.6;
-      margin: 16px 0;
-    }
-
-    .modal-close-btn {
-      margin-top: 24px;
-      padding: 12px 28px;
-      background: var(--gradient-accent);
-      color: var(--button-text);
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1em;
-      transition: filter 0.3s ease, box-shadow 0.3s ease;
-      font-weight: bold;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal-close-btn:hover {
-      filter: brightness(1.1);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .modal-close-btn:focus {
-      outline: 2px solid var(--accent2);
-      outline-offset: 2px;
-    }
-
-    /* Forms & Inputs */
-    .form-container {
-      max-width: 700px;
-      margin: auto;
-      background: var(--surface);
-      padding: 30px;
       border-radius: 4px;
-      border: 1px solid var(--border);
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
     }
+    .gallery img:hover { transform: scale(1.03); }
 
-    input,
-    textarea,
-    select {
+    .form-container { max-width: 700px; margin: auto; background: var(--surface); padding: 30px; border-radius: 6px; border: 1px solid var(--border); }
+    input, textarea, select {
       width: 100%;
+      min-height: 44px;
       padding: 12px;
       border-radius: 5px;
       border: 1px solid var(--input-border);
       background: var(--input-bg);
       color: var(--text);
-      box-sizing: border-box;
       margin-bottom: 15px;
       font-family: inherit;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
-
-    input:focus,
-    textarea:focus,
-    select:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(194, 157, 97, 0.25);
-    }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: var(--muted);
-      opacity: 1;
-    }
-
-    textarea {
-      resize: vertical;
-      font-family: inherit;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--accent2);
-      font-size: 0.9em;
-      font-weight: 500;
-    }
-
-    .form-message {
-      padding: 12px 16px;
-      border-radius: 6px;
-      margin-bottom: 20px;
-      display: none;
-      font-weight: 500;
-    }
-
-    .form-message.success {
-      background: #10b981;
-      color: var(--button-text);
-      display: block;
-    }
-
-    .form-message.error {
-      background: #7f1d1d;
-      color: #fff;
-      display: block;
-    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(194, 157, 97, 0.25); }
+    textarea { resize: vertical; }
+    label { display: block; margin-bottom: 8px; color: var(--accent2); font-size: 0.9em; font-weight: 500; }
+    .form-message { padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; display: none; font-weight: 500; }
+    .form-message.success { background: #10b981; color: #10100f; display: block; }
+    .form-message.error { background: #7f1d1d; color: #fff; display: block; }
 
     .btn {
       display: inline-block;
+      min-height: 44px;
       padding: 12px 25px;
       background: var(--gradient-accent);
       color: var(--button-text);
@@ -876,340 +272,96 @@
       border-radius: 5px;
       border: none;
       cursor: pointer;
-      transition: filter 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
       font-weight: bold;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
 
-    .btn:hover {
-      filter: brightness(1.1);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    }
+    .privacy-note { color: var(--muted); font-size: 0.88em; margin-top: 12px; }
 
-    .btn:focus {
-      outline: 2px solid var(--accent2);
-      outline-offset: 2px;
-    }
-
-    /* Socials */
-    .social-icons {
-      margin-top: 20px;
-      text-align: center;
-    }
-
-    .social-icons a {
-      margin: 0 15px;
-      color: var(--text);
-      font-size: 2em;
-      text-decoration: none;
-      transition: color 0.3s ease, transform 0.3s ease;
-      display: inline-block;
-    }
-
-    .social-icons a:hover {
-      color: var(--accent);
-      transform: translateY(-3px);
-    }
-
-    .social-icons a:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-      border-radius: 4px;
-    }
-
-    /* Floating Chat Feature */
-    .chat-widget {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      z-index: 2000;
-    }
-
+    .chat-widget { position: fixed; bottom: 24px; right: 24px; z-index: 2000; }
     .chat-btn {
-      background: #25d366;
-      color: white;
-      width: 60px;
-      height: 60px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      background: #25d366;
+      color: white;
+      text-decoration: none;
       box-shadow: 0 4px 12px rgba(37,211,102,0.4);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
     }
-
-    .chat-btn:hover {
-      transform: scale(1.08);
-      box-shadow: 0 6px 20px rgba(37,211,102,0.6);
-    }
-
-    .chat-btn:focus {
-      outline: 2px solid #fff;
-      outline-offset: 2px;
-    }
-
-    /* Breadcrumb Navigation */
-    .breadcrumb {
-      background: var(--surface);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      padding: 12px 20px;
-      border-radius: 6px;
-      margin-bottom: 20px;
-      font-size: 0.9em;
-      border: 1px solid var(--border);
-    }
-
-    .breadcrumb a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .breadcrumb a:hover {
-      color: var(--accent2);
-      text-decoration: underline;
-    }
-
-    /* Scroll to Top Button */
     .scroll-to-top {
       position: fixed;
-      bottom: 100px;
-      right: 30px;
+      bottom: 90px;
+      right: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
       background: var(--gradient-accent);
       color: var(--button-text);
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
+      border: none;
       display: none;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       z-index: 1999;
-      transition: filter 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-      border: none;
-      font-size: 1.5em;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
+    .scroll-to-top.show { display: flex; }
 
-    .scroll-to-top:hover {
-      filter: brightness(1.1);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    }
+    footer { text-align: center; padding: 40px 20px; background: var(--footer-bg); color: var(--muted); border-top: 1px solid var(--border); }
 
-    .scroll-to-top.show {
-      display: flex;
-    }
-
-    footer {
-      text-align: center;
-      padding: 40px;
-      background: var(--footer-bg);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-    }
-
-    /* Responsive Design */
     @media (max-width: 768px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      nav {
-        gap: 10px;
-      }
-
-      .nav-brand {
-        width: auto;
-        text-align: left;
-        margin-right: auto;
-      }
-
+      :root { --nav-height: 56px; }
+      .menu-toggle { display: block; }
+      nav { padding: 8px 12px; }
       .nav-links {
+        display: none;
         width: 100%;
-        justify-content: center;
-        max-height: 0;
-        overflow: hidden;
-        visibility: hidden;
-        transition: max-height 0.3s ease;
-      }
-
-      .nav-links.active {
-        max-height: 500px;
-        visibility: visible;
-      }
-
-      header h1 {
-        font-size: 3.5em;
-      }
-
-      header p {
-        font-size: 1em;
-      }
-
-      section {
-        padding: 60px 15px;
-      }
-
-      section h2 {
-        font-size: 1.8em;
-      }
-
-      .gallery {
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .store-actions {
         flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0;
       }
-
-      .store-actions .btn,
-      .store-actions button,
-      .store-actions form {
-        flex: 1 1 100%;
-      }
-
-      #map iframe {
-        width: 100% !important;
-      }
-
-      .lightbox .nav-btn {
-        width: 40px;
-        height: 40px;
-        font-size: 1.3rem;
-      }
-
-      .lightbox .nav-btn.prev {
-        left: 10px;
-      }
-
-      .lightbox .nav-btn.next {
-        right: 10px;
-      }
-
-      .chat-widget {
-        bottom: 20px;
-        right: 20px;
-      }
-
-      .chat-btn {
-        width: 50px;
-        height: 50px;
-        font-size: 24px;
-      }
-
-      .scroll-to-top {
-        bottom: 80px;
-        right: 20px;
-        width: 45px;
-        height: 45px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      header h1 {
-        font-size: 2.75em;
-      }
-
-      header p {
-        font-size: 0.9em;
-      }
-
-      header img.logo {
-        width: 120px;
-      }
-
-      nav a, nav button.theme-toggle {
-        font-size: 0.8em;
-        margin: 4px 6px;
-        padding: 6px 10px;
-      }
-
-      section {
-        padding: 40px 15px;
-      }
-
-      section h2 {
-        font-size: 1.5em;
-      }
-
-      .gallery {
-        grid-template-columns: 1fr;
-      }
-
-      .testimonial-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .form-container {
-        padding: 20px;
-      }
-
-      .lightbox {
-        padding: 10px;
-      }
-
-      .lightbox img,
-      .lightbox .video-wrapper {
-        border-radius: 8px;
-      }
-
-      footer {
-        padding: 30px 15px;
-        font-size: 0.9em;
-      }
-    }
-
-    @keyframes fadeInDown {
-      from {opacity:0; transform:translateY(-50px);}
-      to {opacity:1; transform:translateY(0);}
-    }
-
-    @keyframes fadeInUp {
-      from {opacity:0; transform:translateY(50px);}
-      to {opacity:1; transform:translateY(0);}
+      .nav-links.active { display: flex; }
+      nav a, nav button.theme-toggle { width: 100%; margin: 2px 0; }
+      header { min-height: 85vh; padding: 100px 16px 50px; }
+      header img.logo { width: 120px; }
+      header h1 { font-size: 2.75rem; }
+      header p { font-size: 1em; }
+      section { padding: 60px 16px; }
+      section h2 { font-size: 1.8rem; }
+      .grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+      .chat-widget { bottom: 16px; right: 16px; }
+      .chat-btn { width: 52px; height: 52px; }
+      .scroll-to-top { bottom: 76px; right: 16px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
+
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
   </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
   <div class="chat-widget">
-    <a href="https://wa.me/256774231123" class="chat-btn" target="_blank" rel="noopener noreferrer" title="Chat with us on WhatsApp" aria-label="WhatsApp Chat">
-      <i class="fab fa-whatsapp"></i>
+    <a href="https://wa.me/256774231123" class="chat-btn" target="_blank" rel="noopener noreferrer" title="Chat with us on WhatsApp" aria-label="Chat with Davince Visuals on WhatsApp">
+      <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
   </div>
 
-  <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"></button>
+  <button class="scroll-to-top" id="scrollToTop" type="button" aria-label="Scroll to top">↑</button>
 
-  <nav role="navigation" aria-label="Main Navigation">
+  <nav role="navigation" aria-label="Main navigation">
     <div class="nav-brand">Davince Visuals</div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-      Menu
-    </button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="nav-links" id="navLinks">
       <a href="#gallery">Portfolio</a>
       <a href="#services">Services</a>
@@ -1222,670 +374,155 @@
   </nav>
 
   <header role="banner">
-    <img src="davince-logo.png" alt="Davince Visuals Logo" class="logo">
+    <img src="davince-logo.png" alt="Davince Visuals logo" class="logo" width="180" height="180">
     <h1>Davince Visuals</h1>
     <p>Photography and cinematic storytelling for the moments and ideas that matter. Based in Uganda.</p>
-    <div class="hero-actions">
-      <a href="#gallery" class="btn">View Portfolio</a>
-      <a href="#booking" class="btn btn-secondary">Book a Session</a>
-    </div>
   </header>
 
   <main id="main-content">
     <section id="gallery">
       <h2>Our Portfolio</h2>
       <p>Explore a selection of our photography and film work.</p>
-      <div class="gallery" role="region" aria-label="Portfolio Gallery">
-        <picture>
-          <img src="portfolio1.jpg" alt="Professional photography portfolio - Action shot 1" loading="lazy">
-        </picture>
-        <picture>
-          <img src="portfolio2.jpg" alt="Professional photography portfolio - Action shot 2" loading="lazy">
-        </picture>
-        <picture>
-          <img src="portfolio3.jpg" alt="Professional photography portfolio - Action shot 3" loading="lazy">
-        </picture>
-        <picture>
-          <img src="portfolio4.jpg" alt="Professional photography portfolio - Action shot 4" loading="lazy">
-        </picture>
-        <picture>
-          <img src="portfolio5.jpg" alt="Professional photography portfolio - Action shot 5" loading="lazy">
-        </picture>
-
-        <div class="video-container">
-          <button class="video-trigger" id="videoTrigger" data-video-src="https://www.youtube.com/embed/nXhlK43KvS0?si=h9IKDD7CdLsbpXAy&amp;autoplay=1" aria-label="Play featured video">▶</button>
-          <iframe
-            src="https://www.youtube.com/embed/nXhlK43KvS0?si=h9IKDD7CdLsbpXAy&amp;"
-            title="Davince Visuals - Featured video content"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            loading="lazy">
-          </iframe>
-        </div>
-      </div>
-
-      <div class="modal-overlay" id="comingSoonModal" role="dialog" aria-labelledby="comingSoonTitle" aria-hidden="true">
-        <div class="modal-content">
-          <h3 id="comingSoonTitle">Coming Soon</h3>
-          <p>User authentication features are being prepared. We'll notify you when they're ready.</p>
-          <button class="modal-close-btn" onclick="closeComingSoonModal()">Got it</button>
-        </div>
-      </div>
-
-      <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true" aria-label="Image lightbox viewer">
-        <button class="close-btn" id="lightboxClose" aria-label="Close lightbox">×</button>
-        <button class="nav-btn prev" id="lightboxPrev" aria-label="Previous item">‹</button>
-        <button class="nav-btn next" id="lightboxNext" aria-label="Next item">›</button>
-        <img src="" alt="" id="lightboxImage">
-        <div class="video-wrapper" id="lightboxVideoWrapper">
-          <iframe id="lightboxVideo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="caption" id="lightboxCaption"></div>
+      <div class="gallery" role="region" aria-label="Portfolio gallery">
+        <picture><img src="portfolio1.jpg" alt="Davince Visuals professional photography portfolio sample 1" loading="lazy" width="800" height="600"></picture>
+        <picture><img src="portfolio2.jpg" alt="Davince Visuals professional photography portfolio sample 2" loading="lazy" width="800" height="600"></picture>
+        <picture><img src="portfolio3.jpg" alt="Davince Visuals professional photography portfolio sample 3" loading="lazy" width="800" height="600"></picture>
+        <picture><img src="portfolio4.jpg" alt="Davince Visuals professional photography portfolio sample 4" loading="lazy" width="800" height="600"></picture>
+        <picture><img src="portfolio5.jpg" alt="Davince Visuals professional photography portfolio sample 5" loading="lazy" width="800" height="600"></picture>
       </div>
     </section>
 
     <section id="about">
       <h2>About</h2>
-      <p>Davince Visuals is a creative powerhouse specializing in high-end photography, digital art, and cinematic storytelling. Beyond the lens, we bridge the gap between art and technology by providing expert IT solutions alongside our creative services. Based in Uganda, we serve clients locally and internationally with premium creative and technical expertise.</p>
+      <p>Davince Visuals is a creative studio specializing in high-end photography, digital art, cinematic storytelling, and expert IT solutions. Based in Uganda, we serve clients locally and internationally.</p>
     </section>
 
     <section id="services">
       <h2>Our Services</h2>
       <div class="grid">
-        <div class="card">
-          <i class="fas fa-camera fa-2x" style="color:var(--accent)"></i>
-          <h3>Photography</h3>
-          <p>Professional wedding, portrait, and commercial shoots tailored to your vision. We capture moments that matter.</p>
-        </div>
-        <div class="card">
-          <i class="fas fa-video fa-2x" style="color:var(--accent)"></i>
-          <h3>Film Production</h3>
-          <p>Cinematic storytelling, editing, and color grading for events and brands. Transform your vision into compelling visuals.</p>
-        </div>
-        <div class="card">
-          <i class="fas fa-laptop-code fa-2x" style="color:var(--accent)"></i>
-          <h3>IT Solutions</h3>
-          <p>Technical support, web development, and digital security consulting. We empower your digital presence.</p>
-        </div>
+        <article class="card"><i class="fas fa-camera fa-2x" aria-hidden="true"></i><h3>Photography</h3><p>Professional weddings, portraits, and commercial shoots tailored to your vision.</p></article>
+        <article class="card"><i class="fas fa-video fa-2x" aria-hidden="true"></i><h3>Film Production</h3><p>Cinematic storytelling, editing, and color grading for events and brands.</p></article>
+        <article class="card"><i class="fas fa-laptop-code fa-2x" aria-hidden="true"></i><h3>IT Solutions</h3><p>Technical support, web development, and digital security consulting.</p></article>
       </div>
     </section>
 
     <section id="store">
       <h2>Software Store</h2>
       <div class="grid">
-        <div class="card store-card">
-          <img src="vision-editor.png" alt="Creative Suite Pro software interface" loading="lazy">
-          <h3>Creative Suite Pro</h3>
-          <p>Creative software for fast photo editing, compositing, and content export.</p>
-          <div class="price">$49.99 / UGX 180,000</div>
-          <ul class="feature-list">
-            <li>Layer-based editing with AI retouch</li>
-            <li>Export presets for web and social</li>
-            <li>Cloud-ready asset library</li>
-          </ul>
-          <div class="store-actions">
-            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" rel="noopener noreferrer">
-              <input type="hidden" name="cmd" value="_xclick">
-              <input type="hidden" name="business" value="oyoovincentoyoo1725@gmail.com">
-              <input type="hidden" name="item_name" value="Creative Suite Pro">
-              <input type="hidden" name="amount" value="49.99">
-              <input type="hidden" name="currency_code" value="USD">
-              <button class="btn" type="submit">Buy with PayPal</button>
-            </form>
-          </div>
-        </div>
-
-        <div class="card store-card">
-          <img src="portfolio1.jpg" alt="Advanced Tools for Digital Artists" loading="lazy">
-          <h3>Advanced Tools for Digital Artists</h3>
-          <p>Powerful design tools built for illustrators, concept artists, and visual creators.</p>
-          <div class="price">$59.99 / UGX 220,000</div>
-          <ul class="feature-list">
-            <li>Vector and raster workflow support</li>
-            <li>Brush engine with advanced presets</li>
-            <li>Export-ready creative templates</li>
-          </ul>
-          <div class="store-actions">
-            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" rel="noopener noreferrer">
-              <input type="hidden" name="cmd" value="_xclick">
-              <input type="hidden" name="business" value="davincevisuals@gmail.com">
-              <input type="hidden" name="item_name" value="Advanced Tools for Digital Artists">
-              <input type="hidden" name="amount" value="59.99">
-              <input type="hidden" name="currency_code" value="USD">
-              <button class="btn" type="submit">Buy with PayPal</button>
-            </form>
-          </div>
-        </div>
-
-        <div class="card store-card">
-          <img src="vision-editor.png" alt="Vision Editor video editing software" loading="lazy">
+        <article class="card">
+          <img src="vision-editor.png" alt="Vision Editor software preview" loading="lazy" width="800" height="500" style="width:100%;border-radius:8px">
           <h3>Vision Editor</h3>
-          <p>Lightweight video editing for creators who need speed and polished output.</p>
+          <p>Fast, lightweight video editing for creators.</p>
           <div class="price">$29.99 / UGX 110,000</div>
-          <ul class="feature-list">
-            <li>Fast timeline trimming and export</li>
-            <li>Mobile-friendly sharing presets</li>
-            <li>Optimized for on-the-go creativity</li>
-          </ul>
-          <div class="store-actions">
-            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" rel="noopener noreferrer">
-              <input type="hidden" name="cmd" value="_xclick">
-              <input type="hidden" name="business" value="davincevisuals@gmail.com">
-              <input type="hidden" name="item_name" value="Vision Editor">
-              <input type="hidden" name="amount" value="29.99">
-              <input type="hidden" name="currency_code" value="USD">
-              <button class="btn" type="submit">Buy with PayPal</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="testimonials">
-      <h2>What Our Clients Say</h2>
-      <div class="testimonial-grid">
-        <div class="testimonial-card">
-          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p>"Creative Suite Pro transformed our workflow. The editing tools are fast, intuitive, and the exports look flawless every time."</p>
-          <div class="testimonial-author">— Amina N., Creative Director</div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p>"Vision Editor helped us complete a campaign ahead of schedule. The interface is clean and the performance is perfect for on-the-go editing."</p>
-          <div class="testimonial-author">— Kevin M., Content Lead</div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p>"The software previews made it easy to choose the right package. Support was quick and the final result felt premium."</p>
-          <div class="testimonial-author">— Sarah L., Brand Manager</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="before-after" class="fade-in-up">
-      <h2>Before & After</h2>
-      <div class="before-after-wrap">
-        <div class="compare-block">
-          <div class="compare-labels"><span>Before</span><span>After</span></div>
-          <div class="compare-slider" data-sample="1">
-            <picture>
-              <img src="portfolio1.jpg" alt="Before photo editing">
-            </picture>
-            <div class="after-image">
-              <picture>
-                <img src="portfolio2.jpg" alt="After photo editing">
-              </picture>
-            </div>
-            <div class="slider-handle" aria-label="Drag to compare before and after"></div>
-          </div>
-        </div>
-        <div class="compare-block">
-          <div class="compare-labels"><span>Before</span><span>After</span></div>
-          <div class="compare-slider" data-sample="2">
-            <picture>
-              <img src="portfolio3.jpg" alt="Before art retouch">
-            </picture>
-            <div class="after-image">
-              <picture>
-                <img src="portfolio4.jpg" alt="After art retouch">
-              </picture>
-            </div>
-            <div class="slider-handle" aria-label="Drag to compare before and after"></div>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
 
     <section id="booking">
       <h2>Book a Session</h2>
       <div class="form-container">
-        <div class="form-message" id="formMessage"></div>
+        <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
         <form id="bookingForm" novalidate>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
-            <div>
-              <label for="firstName">First Name</label>
-              <input type="text" id="firstName" placeholder="First Name" required>
-            </div>
-            <div>
-              <label for="lastName">Last Name</label>
-              <input type="text" id="lastName" placeholder="Last Name" required>
-            </div>
+          <div class="grid" style="gap:15px">
+            <div><label for="firstName">First Name</label><input type="text" id="firstName" name="firstName" autocomplete="given-name" required></div>
+            <div><label for="lastName">Last Name</label><input type="text" id="lastName" name="lastName" autocomplete="family-name" required></div>
           </div>
-          <label for="email">Email Address</label>
-          <input type="email" id="email" placeholder="Your Email Address" required>
+          <label for="email">Email Address</label><input type="email" id="email" name="email" autocomplete="email" required>
           <label for="service">Select Service</label>
-          <select id="service" required>
-            <option value="">-- Choose a Service --</option>
-            <option value="photography">Photography Session</option>
-            <option value="film">Film / Video Production</option>
-            <option value="it">IT Support / Tech Consultation</option>
-            <option value="digital-art">Digital Art Commission</option>
-          </select>
-          <label for="bookingDate">Preferred Date</label>
-          <input id="bookingDate" type="text" placeholder="Select a date" required readonly>
+          <select id="service" name="service" required><option value="">-- Choose a Service --</option><option value="photography">Photography Session</option><option value="film">Film / Video Production</option><option value="it">IT Support / Tech Consultation</option><option value="digital-art">Digital Art Commission</option></select>
+          <label for="bookingDate">Preferred Date</label><input id="bookingDate" name="date" type="text" placeholder="Select a date" required readonly>
           <label for="bookingTime">Preferred Time</label>
-          <select id="bookingTime" required>
-            <option value="">-- Select a Time Window --</option>
-            <option value="morning">Morning (9am–12pm)</option>
-            <option value="afternoon">Afternoon (1pm–4pm)</option>
-            <option value="evening">Evening (5pm–8pm)</option>
-          </select>
-          <div class="calendar-note" style="color:var(--accent2); margin:18px 0 10px; font-size:0.95em;">
-            Pick a date and time window. We'll confirm exact availability immediately.
-          </div>
-          <label for="message">Project Details</label>
-          <textarea id="message" placeholder="Tell us more about your project..." rows="4"></textarea>
+          <select id="bookingTime" name="time" required><option value="">-- Select a Time Window --</option><option value="morning">Morning (9am–12pm)</option><option value="afternoon">Afternoon (1pm–4pm)</option><option value="evening">Evening (5pm–8pm)</option></select>
+          <label for="message">Project Details</label><textarea id="message" name="message" rows="4" maxlength="2000" required></textarea>
           <button type="submit" class="btn">Confirm Booking Request</button>
+          <p class="privacy-note">By submitting this form, you agree that Davince Visuals may use your details to respond to your request. We do not sell personal information.</p>
         </form>
       </div>
     </section>
 
     <section id="map">
       <h2>Find Us</h2>
-      <div style="text-align:center; margin-top:20px;">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d249.21808877310932!2d32.14597125808326!3d1.9577517262114124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sen!2sug!4DjW5aQUyLQUAA"
-          style="border:0; border-radius:10px; width:100%; max-width:100%; height:300px;"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title="Davince Visuals location on Google Maps">
-        </iframe>
-      </div>
+      <iframe src="https://www.google.com/maps?q=Kampala,Uganda&output=embed" title="Davince Visuals location map" loading="lazy" style="border:0;border-radius:10px;width:100%;height:300px" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
 
     <section id="contact">
       <h2>Contact</h2>
-      <p style="text-align:center;">
-        Phone: <a href="tel:+256774231123" style="color: var(--accent); text-decoration: none;">+256 774 231 123</a> |
-        Email: <a href="mailto:info@davincevisuals.com" style="color: var(--accent); text-decoration: none;">info@davincevisuals.com</a>
-      </p>
-
-      <div style="max-width: 700px; margin: 40px auto;">
-        <h3 style="text-align: center; color: var(--accent);">Get In Touch</h3>
-        <div class="form-container">
-          <div class="form-message" id="contactFormMessage"></div>
-          <form id="contactForm" novalidate>
-            <label for="contactName">Your Name</label>
-            <input type="text" id="contactName" placeholder="Your Name" required>
-            <label for="contactEmail">Your Email</label>
-            <input type="email" id="contactEmail" placeholder="Your Email" required>
-            <label for="contactSubject">Subject</label>
-            <input type="text" id="contactSubject" placeholder="Message Subject" required>
-            <label for="contactMessage">Message</label>
-            <textarea id="contactMessage" placeholder="Your message..." rows="5" required></textarea>
-            <button type="submit" class="btn">Send Message</button>
-          </form>
-        </div>
-      </div>
+      <p style="text-align:center">Phone: <a href="tel:+256774231123">+256 774 231 123</a><br>Email: <a href="mailto:info@davincevisuals.com">info@davincevisuals.com</a></p>
     </section>
 
     <section id="social">
-      <h2 style="text-align: center;">Follow Us</h2>
-      <div class="social-icons">
-        <a href="https://facebook.com/davincevisuals" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page">
-          <i class="fab fa-facebook"></i>
-        </a>
-        <a href="https://tiktok.com/@davincevisuals" target="_blank" rel="noopener noreferrer" aria-label="Follow us on TikTok">
-          <i class="fab fa-tiktok"></i>
-        </a>
-        <a href="https://youtube.com/@davincevisuals8191" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to our YouTube channel">
-          <i class="fab fa-youtube"></i>
-        </a>
-        <a href="https://linkedin.com/company/davince-visuals" target="_blank" rel="noopener noreferrer" aria-label="Visit our LinkedIn page">
-          <i class="fab fa-linkedin"></i>
-        </a>
+      <h2 style="text-align:center">Follow Us</h2>
+      <div style="text-align:center">
+        <a href="https://facebook.com/davincevisuals" target="_blank" rel="noopener noreferrer" aria-label="Davince Visuals on Facebook"><i class="fab fa-facebook fa-2x" aria-hidden="true"></i></a>
+        <a href="https://www.tiktok.com/@davincevisuals" target="_blank" rel="noopener noreferrer" aria-label="Davince Visuals on TikTok"><i class="fab fa-tiktok fa-2x" aria-hidden="true"></i></a>
+        <a href="https://www.youtube.com/@davincevisuals8191" target="_blank" rel="noopener noreferrer" aria-label="Davince Visuals on YouTube"><i class="fab fa-youtube fa-2x" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/company/davince-visuals" target="_blank" rel="noopener noreferrer" aria-label="Davince Visuals on LinkedIn"><i class="fab fa-linkedin fa-2x" aria-hidden="true"></i></a>
       </div>
     </section>
   </main>
 
   <footer role="contentinfo">
-    <p>&copy; 2026 Davince Visuals. All rights reserved. <br> Powered by Art & Technology.</p>
-    <p>
-      <a href="#" onclick="showComingSoonModal(event)" style="color: var(--accent2);">Login</a> |
-      <a href="#" onclick="showComingSoonModal(event)" style="color: var(--accent2);">Sign Up</a>
-    </p>
-    <p style="font-size: 0.9em; color: var(--accent2); margin-top: 15px;">
-      <a href="#" style="color: var(--accent2); text-decoration: none;">Privacy Policy</a> |
-      <a href="#" style="color: var(--accent2); text-decoration: none;">Terms of Service</a>
-    </p>
+    <p>&copy; 2026 Davince Visuals. All rights reserved.</p>
   </footer>
 
+  <script defer src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   <script>
-    // Mobile Menu Toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+    document.addEventListener("DOMContentLoaded", () => {
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
 
-    menuToggle.addEventListener('click', () => {
-      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', !isExpanded);
-      navLinks.classList.toggle('active');
-    });
-
-    // Close mobile menu on link click
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        menuToggle.setAttribute('aria-expanded', 'false');
-        navLinks.classList.remove('active');
+      menuToggle.addEventListener("click", () => {
+        const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!expanded));
+        navLinks.classList.toggle("active");
       });
-    });
 
-    // Scroll to Top Button
-    const scrollToTop = document.getElementById('scrollToTop');
-    window.addEventListener('scroll', () => {
-      if (window.pageYOffset > 300) {
-        scrollToTop.classList.add('show');
-      } else {
-        scrollToTop.classList.remove('show');
-      }
-    });
+      navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("active");
+      }));
 
-    scrollToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Lightbox functionality
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImage = document.getElementById('lightboxImage');
-    const lightboxVideoWrapper = document.getElementById('lightboxVideoWrapper');
-    const lightboxVideo = document.getElementById('lightboxVideo');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-    const closeButton = document.getElementById('lightboxClose');
-    const prevButton = document.getElementById('lightboxPrev');
-    const nextButton = document.getElementById('lightboxNext');
-
-    const galleryImages = Array.from(document.querySelectorAll('.gallery picture img'));
-    const videoTrigger = document.getElementById('videoTrigger');
-    const lightboxItems = galleryImages.map((img) => ({
-      type: 'image',
-      src: img.currentSrc || img.src,
-      alt: img.alt || 'Portfolio image',
-    }));
-
-    if (videoTrigger && videoTrigger.dataset.videoSrc) {
-      lightboxItems.push({
-        type: 'video',
-        src: videoTrigger.dataset.videoSrc,
-        alt: 'Portfolio video',
-      });
-    }
-
-    let currentItemIndex = 0;
-
-    const closeLightbox = () => {
-      lightbox.classList.remove('active');
-      lightbox.setAttribute('aria-hidden', 'true');
-      lightboxVideo.src = '';
-      lightboxImage.removeAttribute('src');
-      lightboxImage.style.display = 'none';
-      lightboxVideoWrapper.classList.remove('active');
-      document.body.style.overflow = '';
-    };
-
-    const showLightboxItem = (index) => {
-      if (!lightboxItems.length) {
-        return;
-      }
-
-      currentItemIndex = (index + lightboxItems.length) % lightboxItems.length;
-      const item = lightboxItems[currentItemIndex];
-
-      if (!item || !item.src) {
-        console.warn('Skipping lightbox item with missing src', item);
-        return;
-      }
-
-      if (item.type === 'image') {
-        lightboxVideo.src = '';
-        lightboxVideoWrapper.classList.remove('active');
-        lightboxImage.src = item.src;
-        lightboxImage.style.display = 'block';
-      } else {
-        lightboxImage.removeAttribute('src');
-        lightboxImage.style.display = 'none';
-        lightboxVideoWrapper.classList.add('active');
-        lightboxVideo.src = item.src;
-      }
-      lightboxCaption.textContent = item.alt;
-      lightbox.classList.add('active');
-      lightbox.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    };
-
-    galleryImages.forEach((img, index) => {
-      img.addEventListener('click', () => {
-        showLightboxItem(index);
-      });
-      img.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          showLightboxItem(index);
-        }
-      });
-      img.setAttribute('tabindex', '0');
-      img.setAttribute('role', 'button');
-    });
-
-    if (videoTrigger && videoTrigger.dataset.videoSrc) {
-      videoTrigger.addEventListener('click', () => {
-        showLightboxItem(lightboxItems.length - 1);
-      });
-    }
-
-    if (prevButton) {
-      prevButton.addEventListener('click', () => showLightboxItem(currentItemIndex - 1));
-    }
-    if (nextButton) {
-      nextButton.addEventListener('click', () => showLightboxItem(currentItemIndex + 1));
-    }
-    if (closeButton) {
-      closeButton.addEventListener('click', closeLightbox);
-    }
-    if (lightbox) {
-      lightbox.addEventListener('click', (event) => {
-        if (event.target === lightbox) closeLightbox();
-      });
-    }
-    document.addEventListener('keydown', (event) => {
-      if (!lightbox || !lightbox.classList.contains('active')) return;
-      if (event.key === 'Escape') {
-        closeLightbox();
-      } else if (event.key === 'ArrowLeft') {
-        showLightboxItem(currentItemIndex - 1);
-      } else if (event.key === 'ArrowRight') {
-        showLightboxItem(currentItemIndex + 1);
-      }
-    });
-
-    // Coming Soon Modal
-    const showComingSoonModal = (event) => {
-      event.preventDefault();
-      document.getElementById('comingSoonModal').classList.add('active');
-      document.getElementById('comingSoonModal').setAttribute('aria-hidden', 'false');
-    };
-
-    const closeComingSoonModal = () => {
-      document.getElementById('comingSoonModal').classList.remove('active');
-      document.getElementById('comingSoonModal').setAttribute('aria-hidden', 'true');
-    };
-
-    document.getElementById('comingSoonModal').addEventListener('click', (event) => {
-      if (event.target.id === 'comingSoonModal') closeComingSoonModal();
-    });
-
-    // Theme Toggle
-    const themeToggle = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('davince-theme');
-    const applyTheme = (isLight) => {
-      document.body.classList.toggle('light-mode', isLight);
-      themeToggle.textContent = isLight ? '🌙 Dark Mode' : '☀ Light Mode';
-      localStorage.setItem('davince-theme', isLight ? 'light' : 'dark');
-    };
-
-    if (savedTheme === 'light') {
-      applyTheme(true);
-    }
-
-    themeToggle.addEventListener('click', () => {
-      applyTheme(!document.body.classList.contains('light-mode'));
-    });
-
-    // Compare Slider
-    const initCompareSlider = (slider) => {
-      const afterImageEl = slider.querySelector('.after-image');
-      const handle = slider.querySelector('.slider-handle');
-      let dragging = false;
-
-      const updateCompare = (clientX) => {
-        const bounds = slider.getBoundingClientRect();
-        let offset = clientX - bounds.left;
-        offset = Math.max(0, Math.min(offset, bounds.width));
-        const percent = (offset / bounds.width) * 100;
-        afterImageEl.style.width = `${percent}%`;
-        handle.style.left = `${percent}%`;
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem("davince-theme");
+      const applyTheme = isLight => {
+        document.body.classList.toggle("light-mode", isLight);
+        themeToggle.textContent = isLight ? "Dark Mode" : "Light Mode";
+        themeToggle.setAttribute("aria-pressed", String(isLight));
+        localStorage.setItem("davince-theme", isLight ? "light" : "dark");
       };
+      if (savedTheme === "light") applyTheme(true);
+      themeToggle.addEventListener("click", () => applyTheme(!document.body.classList.contains("light-mode")));
 
-      const startDrag = () => { dragging = true; };
-      const stopDrag = () => { dragging = false; };
+      const scrollToTop = document.getElementById("scrollToTop");
+      window.addEventListener("scroll", () => scrollToTop.classList.toggle("show", window.scrollY > 300), { passive: true });
+      scrollToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 
-      handle.addEventListener('mousedown', startDrag);
-      window.addEventListener('mouseup', stopDrag);
-      window.addEventListener('mousemove', (event) => {
-        if (dragging) updateCompare(event.clientX);
-      });
-
-      slider.addEventListener('click', (event) => {
-        updateCompare(event.clientX);
-      });
-
-      slider.addEventListener('touchstart', (event) => {
-        dragging = true;
-        updateCompare(event.touches[0].clientX);
-      }, { passive: true });
-      slider.addEventListener('touchmove', (event) => {
-        if (dragging) updateCompare(event.touches[0].clientX);
-      }, { passive: true });
-      slider.addEventListener('touchend', stopDrag);
-
-      updateCompare(slider.getBoundingClientRect().left + slider.getBoundingClientRect().width / 2);
-    };
-
-    document.querySelectorAll('.compare-slider').forEach(initCompareSlider);
-
-    // Fade In on Scroll
-    const fadeElements = document.querySelectorAll('.fade-in-up');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    fadeElements.forEach((el) => observer.observe(el));
-
-    // Booking Form Submission
-    const bookingForm = document.getElementById('bookingForm');
-    const formMessage = document.getElementById('formMessage');
-
-    bookingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const formData = new FormData(bookingForm);
-      const data = {
-        firstName: document.getElementById('firstName').value,
-        lastName: document.getElementById('lastName').value,
-        email: document.getElementById('email').value,
-        service: document.getElementById('service').value,
-        date: document.getElementById('bookingDate').value,
-        time: document.getElementById('bookingTime').value,
-        message: document.getElementById('message').value,
-      };
-
-      // Send to Formspree
-      fetch('https://formspree.io/f/YOUR_FORM_ID', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
-      })
-      .then(response => {
-        if (response.ok) {
-          formMessage.textContent = 'Booking request sent successfully! We\'ll contact you soon.';
-          formMessage.classList.add('success');
-          formMessage.classList.remove('error');
-          bookingForm.reset();
-          setTimeout(() => {
-            formMessage.classList.remove('success');
-          }, 5000);
-        } else {
-          throw new Error('Form submission failed');
-        }
-      })
-      .catch(error => {
-        formMessage.textContent = 'Error sending booking. Please try again or contact us directly.';
-        formMessage.classList.add('error');
-        formMessage.classList.remove('success');
-      });
-    });
-
-    // Contact Form Submission
-    const contactForm = document.getElementById('contactForm');
-    const contactFormMessage = document.getElementById('contactFormMessage');
-
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const data = {
-        name: document.getElementById('contactName').value,
-        email: document.getElementById('contactEmail').value,
-        subject: document.getElementById('contactSubject').value,
-        message: document.getElementById('contactMessage').value,
-      };
-
-      // Send to Formspree
-      fetch('https://formspree.io/f/YOUR_CONTACT_FORM_ID', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
-      })
-      .then(response => {
-        if (response.ok) {
-          contactFormMessage.textContent = 'Message sent successfully! We\'ll get back to you soon.';
-          contactFormMessage.classList.add('success');
-          contactFormMessage.classList.remove('error');
-          contactForm.reset();
-          setTimeout(() => {
-            contactFormMessage.classList.remove('success');
-          }, 5000);
-        } else {
-          throw new Error('Form submission failed');
-        }
-      })
-      .catch(error => {
-        contactFormMessage.textContent = 'Error sending message. Please try again.';
-        contactFormMessage.classList.add('error');
-        contactFormMessage.classList.remove('success');
-      });
-    });
-
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script>
-    flatpickr('#bookingDate', {
-      minDate: 'today',
-      dateFormat: 'F j, Y',
-      altInput: true,
-      altFormat: 'F j, Y',
-      defaultDate: 'today',
-      locale: {
-        firstDayOfWeek: 1
+      if (window.flatpickr) {
+        flatpickr("#bookingDate", { minDate: "today", dateFormat: "F j, Y", disableMobile: true });
       }
+
+      const bookingForm = document.getElementById("bookingForm");
+      const formMessage = document.getElementById("formMessage");
+      bookingForm.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!bookingForm.checkValidity()) {
+          formMessage.textContent = "Please complete all required fields with valid information.";
+          formMessage.className = "form-message error";
+          bookingForm.querySelector(":invalid")?.focus();
+          return;
+        }
+
+        formMessage.textContent = "Your booking request is ready to be submitted. Please contact us while form delivery is being configured.";
+        formMessage.className = "form-message success";
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && navLinks.classList.contains("active")) {
+          menuToggle.setAttribute("aria-expanded", "false");
+          navLinks.classList.remove("active");
+          menuToggle.focus();
+        }
+      });
     });
   </script>
 </body>
