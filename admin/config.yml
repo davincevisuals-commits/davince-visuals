@@ -2,7 +2,7 @@ backend:
   name: github
   repo: davincevisuals-commits/davince-visuals
   branch: main
-  base_url: https://REPLACE-WITH-CLOUDFLARE-WORKER-URL
+  base_url: https://davince-visuals-cms-auth.davincevisual.workers.dev
   auth_endpoint: auth
   auth_scope: public_repo
 

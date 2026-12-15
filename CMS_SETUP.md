@@ -15,8 +15,8 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-The deploy output includes a URL like
-`https://davince-visuals-cms-auth.<account>.workers.dev`. Keep this URL handy.
+The deployed Worker URL is
+`https://davince-visuals-cms-auth.davincevisual.workers.dev`.
 
 ## 2. Register a GitHub OAuth app
 
@@ -25,7 +25,7 @@ In GitHub, create an OAuth App with:
 - **Homepage URL:** `https://davincevisuals.com`
 - **Authorization callback URL:** `https://davince-visuals-cms-auth.<account>.workers.dev/callback`
 
-Replace `<account>` with the Cloudflare account subdomain from the worker URL.
+Use the deployed Worker URL above in the callback URL.
 Store the app's client ID and client secret as Worker secrets; do not commit
 them:
 
@@ -48,9 +48,7 @@ npx wrangler deploy
 
 ## 3. Connect the CMS to the worker
 
-Edit `admin/config.yml` and replace
-`https://REPLACE-WITH-CLOUDFLARE-WORKER-URL` with the exact deployed Worker URL,
-without a trailing slash. Commit the change to `main`.
+The deployed Worker URL is already configured in `admin/config.yml`.
 
 The CMS requests only the `public_repo` GitHub scope. GitHub still checks that
 the signed-in account has write permission to this repository before it can
