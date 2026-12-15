@@ -1,0 +1,7 @@
+name = "davince-visuals-cms-auth"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+SITE_ORIGINS = "https://davincevisuals.com"
+ALLOWED_GITHUB_USERS = "davincevisuals-commits"
