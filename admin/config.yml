@@ -1,0 +1,87 @@
+backend:
+  name: github
+  repo: davincevisuals-commits/davince-visuals
+  branch: main
+  base_url: https://REPLACE-WITH-CLOUDFLARE-WORKER-URL
+  auth_endpoint: auth
+  auth_scope: public_repo
+
+site_url: https://davincevisuals.com
+display_url: https://davincevisuals.com
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: website
+    label: Website content
+    files:
+      - name: homepage
+        label: Homepage
+        file: content/site.json
+        format: json
+        fields:
+          - label: Hero
+            name: hero
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Introduction, name: tagline, widget: text }
+          - label: About
+            name: about
+            widget: object
+            fields:
+              - { label: Section title, name: title, widget: string }
+              - { label: Description, name: body, widget: text }
+          - label: Portfolio
+            name: portfolio
+            widget: object
+            fields:
+              - { label: Section title, name: title, widget: string }
+              - { label: Introduction, name: intro, widget: text }
+              - { label: YouTube video ID, name: video_id, widget: string, required: false, hint: "Use the 11-character ID from the YouTube video URL." }
+              - label: Portfolio photos
+                name: images
+                widget: list
+                min: 1
+                max: 5
+                summary: "{{fields.alt}}"
+                fields:
+                  - { label: Photo, name: image, widget: image }
+                  - { label: Accessible description, name: alt, widget: string }
+          - label: Services
+            name: services
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Service name, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
+              - label: Icon
+                name: icon
+                widget: select
+                options: [camera, video, laptop-code, palette, film]
+          - label: Testimonials
+            name: testimonials
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Quote, name: quote, widget: text }
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string }
+          - label: Software store
+            name: store
+            widget: list
+            min: 3
+            max: 3
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Product name, name: name, widget: string }
+              - { label: Category, name: category, widget: select, options: [photo, design, video] }
+              - { label: Card label, name: tag, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Product image, name: image, widget: image }
+              - { label: Price in UGX, name: price_ugx, widget: number, value_type: int, min: 0 }
+              - { label: Price in USD, name: price_usd, widget: number, value_type: float, min: 0 }
+              - label: Features
+                name: features
+                widget: list
+                field: { label: Feature, name: feature, widget: string }

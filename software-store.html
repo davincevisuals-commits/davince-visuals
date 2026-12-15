@@ -31,6 +31,31 @@
   <footer class="foot"><div class="wrap">© Davince Visuals · <a href="index.html">Return to the main website</a> · Questions? <a href="mailto:info@davincevisuals.com">info@davincevisuals.com</a></div></footer>
   <script>
     (()=>{
+      const storeContentRequest=fetch('content/site.json',{cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error(`Website content request failed: ${response.status}`);return response.json();}).then(content=>{
+        if(!Array.isArray(content.store))return;
+        const cards=[...document.querySelectorAll('.product')];
+        cards.forEach((card,index)=>{
+          const product=content.store[index];
+          if(!product)return;
+          const image=card.querySelector('img');
+          const tag=card.querySelector('.tag');
+          const title=card.querySelector('h2');
+          const description=card.querySelector('.product-content > p');
+          const features=card.querySelector('.features');
+          const price=card.querySelector('.price');
+          if(!Number.isFinite(Number(product.price_ugx))||Number(product.price_ugx)<0||!Number.isFinite(Number(product.price_usd))||Number(product.price_usd)<0)throw new Error(`Invalid price for store item ${index+1}`);
+          card.dataset.id=String(product.id||card.dataset.id);
+          card.dataset.category=String(product.category||card.dataset.category);
+          card.dataset.price=String(Number(product.price_ugx));
+          card.dataset.name=String(product.name||card.dataset.name);
+          if(image&&typeof product.image==='string'){image.src=product.image;image.alt=`${product.name||'Software'} product preview`;}
+          if(tag&&typeof product.tag==='string')tag.textContent=product.tag;
+          if(title&&typeof product.name==='string')title.textContent=product.name;
+          if(description&&typeof product.description==='string')description.textContent=product.description;
+          if(features&&Array.isArray(product.features))features.replaceChildren(...product.features.filter(feature=>typeof feature==='string').map(feature=>{const item=document.createElement('li');item.textContent=feature;return item;}));
+          if(price){const usd=document.createElement('small');usd.textContent=`· $${Number(product.price_usd).toFixed(2)}`;price.replaceChildren(document.createTextNode(`UGX ${Number(product.price_ugx).toLocaleString('en-UG')} `),usd);}
+        });
+      }).catch(error=>{console.error('Unable to load managed store content.',error);});
       const products=[...document.querySelectorAll('.product')];
       const format=amount=>'UGX '+Number(amount).toLocaleString('en-UG');
       let cart={};
@@ -41,13 +66,12 @@
         const entries=Object.entries(cart).filter(([id,qty])=>products.some(p=>p.dataset.id===id)&&Number(qty)>0);
         const count=entries.reduce((sum,[,qty])=>sum+Number(qty),0);
         document.getElementById('cartCount').textContent=count;
-        if(!entries.length){items.innerHTML='<p class="empty-cart">Your cart is empty. Add a product above to get started.</p>';document.getElementById('cartTotal').textContent='UGX 0';document.getElementById('whatsappOrder').href='https://wa.me/256774231123?text='+encodeURIComponent('Hello Davince Visuals, I would like to ask about your software store.');return;}
+        if(!entries.length){const empty=document.createElement('p');empty.className='empty-cart';empty.textContent='Your cart is empty. Add a product above to get started.';items.replaceChildren(empty);document.getElementById('cartTotal').textContent='UGX 0';document.getElementById('whatsappOrder').href='https://wa.me/256774231123?text='+encodeURIComponent('Hello Davince Visuals, I would like to ask about your software store.');return;}
         let total=0;
-        items.innerHTML=entries.map(([id,qty])=>{const p=products.find(product=>product.dataset.id===id);const line=Number(p.dataset.price)*Number(qty);total+=line;return `<div class="cart-row"><div><strong>${p.dataset.name}</strong><small>${qty} × ${format(p.dataset.price)} = ${format(line)}</small></div><button class="remove" type="button" data-remove="${id}" aria-label="Remove ${p.dataset.name} from cart">Remove</button></div>`;}).join('');
+        items.replaceChildren(...entries.map(([id,qty])=>{const p=products.find(product=>product.dataset.id===id);const line=Number(p.dataset.price)*Number(qty);total+=line;const row=document.createElement('div');row.className='cart-row';const details=document.createElement('div');const name=document.createElement('strong');name.textContent=p.dataset.name;const quantity=document.createElement('small');quantity.textContent=`${qty} × ${format(p.dataset.price)} = ${format(line)}`;details.append(name,quantity);const remove=document.createElement('button');remove.type='button';remove.className='remove';remove.textContent='Remove';remove.setAttribute('aria-label',`Remove ${p.dataset.name} from cart`);remove.addEventListener('click',()=>{delete cart[id];save();render();});row.append(details,remove);return row;}));
         document.getElementById('cartTotal').textContent=format(total);
         const message=['Hello Davince Visuals, I would like to order:','',...entries.map(([id,qty])=>{const p=products.find(product=>product.dataset.id===id);return `${p.dataset.name} x${qty} — ${format(Number(p.dataset.price)*Number(qty))}`;}),'',`Total: ${format(total)}`,'Please confirm availability and MTN Mobile Money payment instructions.'];
         document.getElementById('whatsappOrder').href='https://wa.me/256774231123?text='+encodeURIComponent(message.join('\n'));
-        items.querySelectorAll('[data-remove]').forEach(button=>button.addEventListener('click',()=>{delete cart[button.dataset.remove];save();render();}));
       };
       document.querySelectorAll('.add').forEach(button=>button.addEventListener('click',()=>{const product=button.closest('.product');cart[product.dataset.id]=(Number(cart[product.dataset.id])||0)+1;save();render();button.textContent='Added ✓';setTimeout(()=>button.textContent='Add to cart',1100);}));
       let active='all';
@@ -55,6 +79,7 @@
       document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{active=button.dataset.filter;document.querySelectorAll('.filter').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));applyFilters();}));
       document.getElementById('search').addEventListener('input',applyFilters);
       render();
+      storeContentRequest.then(render);
     })();
   </script>
 </body>

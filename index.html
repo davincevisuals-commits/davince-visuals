@@ -1190,6 +1190,130 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* A more polished, image-first presentation for the portfolio. */
+    nav {
+      padding-inline: max(20px, calc((100vw - 1200px) / 2));
+    }
+
+    header {
+      isolation: isolate;
+    }
+
+    header img.logo {
+      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.35));
+    }
+
+    header p {
+      max-width: 760px;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+    }
+
+    section h2 {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    section h2::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .card,
+    .preview-card,
+    .testimonial-card,
+    .form-container {
+      border-radius: 16px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.14);
+    }
+
+    .card {
+      text-align: left;
+    }
+
+    .card > i {
+      display: inline-grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(223, 194, 139, 0.08);
+    }
+
+    .gallery {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .gallery picture,
+    .gallery .video-container {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+    }
+
+    .gallery picture:nth-child(1),
+    .gallery picture:nth-child(4) {
+      grid-column: span 3;
+    }
+
+    .gallery picture:nth-child(2),
+    .gallery picture:nth-child(3),
+    .gallery picture:nth-child(5),
+    .gallery .video-container {
+      grid-column: span 3;
+    }
+
+    .gallery picture img {
+      aspect-ratio: 16 / 10;
+    }
+
+    .gallery picture[hidden] {
+      display: none;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding-inline: 28px;
+    }
+
+    .hero-actions .btn-secondary {
+      border-radius: 999px;
+    }
+
+    .testimonial-card {
+      text-align: left;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding-inline: 20px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery picture,
+      .gallery .video-container {
+        grid-column: span 1 !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -1549,11 +1673,24 @@
     </p>
     <p style="font-size: 0.9em; color: var(--accent2); margin-top: 15px;">
       <a href="#" style="color: var(--accent2); text-decoration: none;">Privacy Policy</a> |
-      <a href="#" style="color: var(--accent2); text-decoration: none;">Terms of Service</a>
+      <a href="#" style="color: var(--accent2); text-decoration: none;">Terms of Service</a> |
+      <a href="/admin/" rel="nofollow">Website editor</a>
     </p>
   </footer>
 
   <script>
+    const siteContentRequest = fetch('content/site.json', { cache: 'no-cache' })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Website content request failed: ${response.status}`);
+        }
+        return response.json();
+      })
+      .catch((error) => {
+        console.error('Unable to load managed website content.', error);
+        return null;
+      });
+
     // Mobile Menu Toggle
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
@@ -1602,6 +1739,7 @@
       type: 'image',
       src: img.currentSrc || img.src,
       alt: img.alt || 'Portfolio image',
+      element: img,
     }));
 
     if (videoTrigger && videoTrigger.dataset.videoSrc) {
@@ -1654,14 +1792,16 @@
       document.body.style.overflow = 'hidden';
     };
 
-    galleryImages.forEach((img, index) => {
+    galleryImages.forEach((img) => {
       img.addEventListener('click', () => {
-        showLightboxItem(index);
+        const itemIndex = lightboxItems.findIndex((item) => item.element === img);
+        if (itemIndex >= 0) showLightboxItem(itemIndex);
       });
       img.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          showLightboxItem(index);
+          const itemIndex = lightboxItems.findIndex((item) => item.element === img);
+          if (itemIndex >= 0) showLightboxItem(itemIndex);
         }
       });
       img.setAttribute('tabindex', '0');
@@ -1773,6 +1913,166 @@
     };
 
     document.querySelectorAll('.compare-slider').forEach(initCompareSlider);
+
+    const setManagedText = (selector, value) => {
+      const element = document.querySelector(selector);
+      if (element && typeof value === 'string') {
+        element.textContent = value;
+      }
+    };
+
+    const createManagedCard = (title, description, iconName) => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const icon = document.createElement('i');
+      icon.className = `fas fa-${iconName} fa-2x`;
+      icon.setAttribute('aria-hidden', 'true');
+      icon.style.color = 'var(--accent)';
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = description;
+      card.append(icon, heading, paragraph);
+      return card;
+    };
+
+    const renderManagedContent = (content) => {
+      if (!content || typeof content !== 'object') return;
+
+      setManagedText('header h1', content.hero?.title);
+      setManagedText('header p', content.hero?.tagline);
+      setManagedText('#about h2', content.about?.title);
+      setManagedText('#about > p', content.about?.body);
+      setManagedText('#gallery h2', content.portfolio?.title);
+      setManagedText('#gallery > p', content.portfolio?.intro);
+
+      if (Array.isArray(content.portfolio?.images)) {
+        const pictures = Array.from(document.querySelectorAll('.gallery picture'));
+        pictures.forEach((picture, index) => {
+          const imageData = content.portfolio.images[index];
+          const image = picture.querySelector('img');
+          picture.hidden = !imageData || typeof imageData.image !== 'string';
+          if (!picture.hidden && image) {
+            image.src = imageData.image;
+            image.alt = typeof imageData.alt === 'string' ? imageData.alt : 'Portfolio image';
+          }
+        });
+      }
+
+      if (Array.isArray(content.services)) {
+        const serviceGrid = document.querySelector('#services .grid');
+        const allowedIcons = new Set(['camera', 'video', 'laptop-code', 'palette', 'film']);
+        if (serviceGrid) {
+          serviceGrid.replaceChildren(...content.services
+            .filter((service) => service && typeof service.title === 'string')
+            .map((service) => createManagedCard(
+              service.title,
+              typeof service.description === 'string' ? service.description : '',
+              allowedIcons.has(service.icon) ? service.icon : 'camera',
+            )));
+        }
+      }
+
+      if (Array.isArray(content.testimonials)) {
+        const testimonialGrid = document.querySelector('#testimonials .testimonial-grid');
+        if (testimonialGrid) {
+          const cards = content.testimonials
+            .filter((testimonial) => testimonial && typeof testimonial.quote === 'string')
+            .map((testimonial) => {
+              const card = document.createElement('article');
+              card.className = 'testimonial-card';
+              const stars = document.createElement('div');
+              stars.className = 'testimonial-stars';
+              stars.setAttribute('aria-label', '5 out of 5 stars');
+              stars.textContent = '★★★★★';
+              const quote = document.createElement('p');
+              quote.textContent = `“${testimonial.quote}”`;
+              const author = document.createElement('div');
+              author.className = 'testimonial-author';
+              const name = typeof testimonial.name === 'string' ? testimonial.name : '';
+              const role = typeof testimonial.role === 'string' ? testimonial.role : '';
+              author.textContent = `— ${name}${role ? `, ${role}` : ''}`;
+              card.append(stars, quote, author);
+              return card;
+            });
+          testimonialGrid.replaceChildren(...cards);
+        }
+      }
+
+      if (Array.isArray(content.store)) {
+        const storeCards = Array.from(document.querySelectorAll('#store .store-card'));
+        storeCards.forEach((card, index) => {
+          const product = content.store[index];
+          if (!product) return;
+          const image = card.querySelector('img');
+          const title = card.querySelector('h3');
+          const description = card.querySelector('p');
+          const price = card.querySelector('.price');
+          const features = card.querySelector('.feature-list');
+          const paypalForm = card.querySelector('form');
+          const priceUgx = Number(product.price_ugx);
+          const priceUsd = Number(product.price_usd);
+          if (!Number.isFinite(priceUgx) || priceUgx < 0 || !Number.isFinite(priceUsd) || priceUsd < 0) {
+            console.error(`Invalid managed store price for item ${index + 1}.`);
+            return;
+          }
+          if (image && typeof product.image === 'string') {
+            image.src = product.image;
+            image.alt = `${product.name || 'Software'} product preview`;
+          }
+          if (title && typeof product.name === 'string') title.textContent = product.name;
+          if (description && typeof product.description === 'string') {
+            description.textContent = product.description;
+          }
+          if (price) {
+            price.textContent = `$${priceUsd.toFixed(2)} / UGX ${priceUgx.toLocaleString('en-UG')}`;
+          }
+          if (paypalForm) {
+            const itemName = paypalForm.querySelector('input[name="item_name"]');
+            const amount = paypalForm.querySelector('input[name="amount"]');
+            if (itemName && typeof product.name === 'string') itemName.value = product.name;
+            if (amount) amount.value = priceUsd.toFixed(2);
+          }
+          if (features && Array.isArray(product.features)) {
+            features.replaceChildren(...product.features
+              .filter((feature) => typeof feature === 'string')
+              .map((feature) => {
+                const item = document.createElement('li');
+                item.textContent = feature;
+                return item;
+              }));
+          }
+        });
+      }
+
+      const videoId = content.portfolio?.video_id;
+      if (typeof videoId === 'string' && /^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+        const videoUrl = `https://www.youtube.com/embed/${videoId}`;
+        const iframe = document.querySelector('.gallery .video-container iframe');
+        if (iframe) iframe.src = videoUrl;
+        if (videoTrigger) {
+          videoTrigger.dataset.videoSrc = `${videoUrl}?autoplay=1`;
+          const videoItem = lightboxItems.find((item) => item.type === 'video');
+          if (videoItem) videoItem.src = videoTrigger.dataset.videoSrc;
+        }
+      }
+
+      const visibleImages = galleryImages.filter((image) => !image.closest('picture')?.hidden);
+      const videoItem = lightboxItems.find((item) => item.type === 'video');
+      lightboxItems.splice(
+        0,
+        lightboxItems.length,
+        ...visibleImages.map((image) => ({
+          type: 'image',
+          src: image.currentSrc || image.src,
+          alt: image.alt || 'Portfolio image',
+          element: image,
+        })),
+        ...(videoItem ? [videoItem] : []),
+      );
+    };
+
+    siteContentRequest.then(renderManagedContent);
 
     // Fade In on Scroll
     const fadeElements = document.querySelectorAll('.fade-in-up');

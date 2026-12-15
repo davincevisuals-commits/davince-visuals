@@ -1,0 +1,118 @@
+{
+  "hero": {
+    "title": "Davince Visuals",
+    "tagline": "Photography and cinematic storytelling for the moments and ideas that matter. Based in Uganda."
+  },
+  "about": {
+    "title": "About",
+    "body": "Davince Visuals is a creative powerhouse specializing in high-end photography, digital art, and cinematic storytelling. Beyond the lens, we bridge the gap between art and technology by providing expert IT solutions alongside our creative services. Based in Uganda, we serve clients locally and internationally with premium creative and technical expertise."
+  },
+  "portfolio": {
+    "title": "Our Portfolio",
+    "intro": "Explore a selection of our photography and film work.",
+    "video_id": "nXhlK43KvS0",
+    "images": [
+      {
+        "image": "portfolio1.jpg",
+        "alt": "Professional photography portfolio - Action shot 1"
+      },
+      {
+        "image": "portfolio2.jpg",
+        "alt": "Professional photography portfolio - Action shot 2"
+      },
+      {
+        "image": "portfolio3.jpg",
+        "alt": "Professional photography portfolio - Action shot 3"
+      },
+      {
+        "image": "portfolio4.jpg",
+        "alt": "Professional photography portfolio - Action shot 4"
+      },
+      {
+        "image": "portfolio5.jpg",
+        "alt": "Professional photography portfolio - Action shot 5"
+      }
+    ]
+  },
+  "services": [
+    {
+      "title": "Photography",
+      "description": "Professional wedding, portrait, and commercial shoots tailored to your vision. We capture moments that matter.",
+      "icon": "camera"
+    },
+    {
+      "title": "Film Production",
+      "description": "Cinematic storytelling, editing, and color grading for events and brands. Transform your vision into compelling visuals.",
+      "icon": "video"
+    },
+    {
+      "title": "IT Solutions",
+      "description": "Technical support, web development, and digital security consulting. We empower your digital presence.",
+      "icon": "laptop-code"
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Creative Suite Pro transformed our workflow. The editing tools are fast, intuitive, and the exports look flawless every time.",
+      "name": "Amina N.",
+      "role": "Creative Director"
+    },
+    {
+      "quote": "Vision Editor helped us complete a campaign ahead of schedule. The interface is clean and the performance is perfect for on-the-go editing.",
+      "name": "Kevin M.",
+      "role": "Content Lead"
+    },
+    {
+      "quote": "The software previews made it easy to choose the right package. Support was quick and the final result felt premium.",
+      "name": "Sarah L.",
+      "role": "Brand Manager"
+    }
+  ],
+  "store": [
+    {
+      "id": "creative-suite",
+      "name": "Creative Suite Pro",
+      "category": "photo",
+      "tag": "Photo & creative",
+      "description": "Creative software for fast photo editing, compositing, and content export.",
+      "image": "vision-editor.png",
+      "price_ugx": 180000,
+      "price_usd": 49.99,
+      "features": [
+        "Layer-based editing with AI retouch",
+        "Export presets for web and social",
+        "Cloud-ready asset library"
+      ]
+    },
+    {
+      "id": "artist-tools",
+      "name": "Advanced Tools for Digital Artists",
+      "category": "design",
+      "tag": "Digital art",
+      "description": "Powerful design tools built for illustrators, concept artists, and visual creators.",
+      "image": "portfolio1.jpg",
+      "price_ugx": 220000,
+      "price_usd": 59.99,
+      "features": [
+        "Vector and raster workflow support",
+        "Brush engine with advanced presets",
+        "Export-ready creative templates"
+      ]
+    },
+    {
+      "id": "vision-editor",
+      "name": "Vision Editor",
+      "category": "video",
+      "tag": "Video editing",
+      "description": "Lightweight video editing for creators who need speed and polished output.",
+      "image": "vision-editor.png",
+      "price_ugx": 110000,
+      "price_usd": 29.99,
+      "features": [
+        "Fast timeline trimming and export",
+        "Mobile-friendly sharing presets",
+        "Optimized for on-the-go creativity"
+      ]
+    }
+  ]
+}
